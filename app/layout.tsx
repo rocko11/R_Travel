@@ -5,6 +5,8 @@ import "./globals.css";
 import { config } from "@/lib/config";
 import { currentUser } from "@/lib/auth";
 import { isAdmin } from "@/lib/jetRequests";
+import { SITE_URL } from "@/lib/site";
+import JsonLd from "./components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -12,10 +14,23 @@ const brand = process.env.NEXT_PUBLIC_BRAND_NAME || "R Travel";
 const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "";
 const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "";
 
+const siteDescription = "R Travel: search and book flights from 300+ airlines, hotels and private jets worldwide.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${brand} — Flights worldwide`,
   applicationName: brand,
-  description: "R Travel: search and book flights from 300+ airlines and private jets worldwide.",
+  description: siteDescription,
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: brand,
+    title: `${brand} — Flights, hotels and private jets worldwide`,
+    description: siteDescription,
+    url: "./",
+    images: [{ url: "/logo-512.png", width: 512, height: 512, alt: brand }],
+  },
+  twitter: { card: "summary", title: `${brand} — Flights worldwide`, description: siteDescription, images: ["/logo-512.png"] },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -29,6 +44,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
       </head>
       <body>
+        <JsonLd
+          data={[
+            { "@context": "https://schema.org", "@type": "Organization", name: brand, url: SITE_URL, logo: `${SITE_URL}/logo-512.png` },
+            { "@context": "https://schema.org", "@type": "WebSite", name: brand, url: SITE_URL },
+          ]}
+        />
         {/* Google Analytics (GA4) */}
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-QFJ5D8J4BS" strategy="afterInteractive" />
         <Script id="ga4" strategy="afterInteractive">

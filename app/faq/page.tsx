@@ -1,3 +1,5 @@
+import JsonLd from "../components/JsonLd";
+
 export const metadata = {
   title: "R Travel FAQ",
   description: "Answers to common questions about booking flights and private jets with R Travel.",
@@ -17,6 +19,13 @@ const FAQ: [string, string][] = [
 export default function Faq() {
   return (
     <main className="wrap" style={{ padding: "32px 16px 60px" }}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+        }}
+      />
       <article className="prose faq">
         <h1 className="page-h">R Travel FAQ</h1>
         <p className="muted">Quick answers about booking with R Travel.</p>

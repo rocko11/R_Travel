@@ -10,6 +10,7 @@ export default function HotelsPage() {
   return (
     <main className="wrap">
       <div style={{ paddingTop: 20 }}>
+        <h1 className="page-h" style={{ marginBottom: 12 }}>Hotels worldwide</h1>
         <Suspense>
           <HotelForm />
         </Suspense>

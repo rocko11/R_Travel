@@ -4,6 +4,8 @@ import { DESTINATIONS, destinationBySlug } from "@/lib/destinations";
 import DestinationWeather from "../../components/DestinationWeather";
 import TourCards from "../../components/TourCards";
 import TrustStrip from "../../components/TrustStrip";
+import JsonLd from "../../components/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
@@ -15,6 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${d.name} travel guide: things to do, hotels, events — R Travel`,
     description: `R Travel's ${d.name} guide: top attractions, where to stay, getting around, events and tours. Book flights to ${d.name} with R Travel.`,
+    alternates: { canonical: `/destinations/${d.slug}` },
+    openGraph: {
+      type: "article",
+      title: `${d.name} travel guide — R Travel`,
+      description: d.tagline,
+      url: `/destinations/${d.slug}`,
+    },
   };
 }
 
@@ -49,6 +58,31 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
   return (
     <main className="wrap" style={{ padding: "32px 16px 60px", maxWidth: 960 }}>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "TouristDestination",
+            name: d.name,
+            description: d.tagline,
+            url: `${SITE_URL}/destinations/${d.slug}`,
+            touristType: "Travelers",
+            containedInPlace: { "@type": "Country", name: d.country },
+            ...(d.todo?.length
+              ? { includesAttraction: d.todo.slice(0, 8).map((t) => ({ "@type": "TouristAttraction", name: t.title, description: t.text })) }
+              : {}),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "R Travel", item: SITE_URL },
+              { "@type": "ListItem", position: 2, name: "Destinations", item: `${SITE_URL}/destinations` },
+              { "@type": "ListItem", position: 3, name: d.name, item: `${SITE_URL}/destinations/${d.slug}` },
+            ],
+          },
+        ]}
+      />
       <Link href="/destinations" className="tiny" style={{ textDecoration: "none" }}>← All R Travel guides</Link>
       <h1 className="page-h" style={{ marginTop: 8 }}>{d.name}</h1>
       <p style={{ fontSize: 19, margin: "0 0 8px" }}>{d.tagline}</p>

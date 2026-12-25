@@ -119,6 +119,8 @@ fbq('track', 'PageView');`}
           </div>
         </header>
         {children}
+        {/* R Travel assistant: fixed answers from the FAQ, no AI model, nothing typed is stored or sent */}
+        <Script src="/r-assist.js" strategy="afterInteractive" />
         <footer className="wrap footer">
           <nav className="footer-links" aria-label="R Travel">
             <Link href="/about">About R Travel</Link>

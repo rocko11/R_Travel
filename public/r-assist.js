@@ -1,6 +1,6 @@
 /* R Travel assistant — fixed answers from the R Travel FAQ. Nothing typed is stored or sent. */
 (function () {
-  var DEST = ['tel-aviv','london','paris','rome','barcelona','miami','cancun','tokyo','dubai','bangkok','athens','new-york','lisbon','amsterdam','hong-kong','macau','istanbul','mecca','antalya','kuala-lumpur','madrid','milan','singapore','seoul','osaka','taipei','kyoto'];
+  var DEST = window.R_ASSIST_DEST || ['tel-aviv','london','paris','rome','barcelona','miami','cancun','tokyo','dubai','bangkok','athens','new-york','lisbon','amsterdam','hong-kong','macau','istanbul','mecca','antalya','kuala-lumpur','madrid','milan','singapore','seoul','osaka','taipei','kyoto'];
   var title = function (s) { return s.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '); };
   var concierge = { label: 'Ask the concierge', href: '/concierge' };
   window.R_ASSIST = {
@@ -109,7 +109,7 @@
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
   var root = el('aside', null, null, { id: 'r-assist', 'aria-label': C.name });
   var toggle = el('button', 'ra-open', null, { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'ra-panel' });
-  var dot = el('span', 'ra-dot', null, { 'aria-hidden': 'true' }); var b = el('b', null, 'AI'); var star = el('i', null, '✦'); dot.appendChild(b); dot.appendChild(star);
+  var dot = el('span', 'ra-dot', null, { 'aria-hidden': 'true' }); dot.appendChild(el('b', null, '?'));
   toggle.appendChild(dot); toggle.appendChild(el('span', null, C.button || 'Ask us'));
   var panel = el('section', 'ra-panel', null, { id: 'ra-panel', role: 'dialog', 'aria-label': C.name }); panel.hidden = true;
   var head = el('div', 'ra-head'); var title = el('strong', null, C.name); title.appendChild(el('small', null, C.tagline || 'Quick answers · no sign-up'));

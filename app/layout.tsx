@@ -6,6 +6,7 @@ import { config } from "@/lib/config";
 import { currentUser } from "@/lib/auth";
 import { isAdmin } from "@/lib/jetRequests";
 import { SITE_URL } from "@/lib/site";
+import { DESTINATIONS } from "@/lib/destinations";
 import JsonLd from "./components/JsonLd";
 
 export const dynamic = "force-dynamic";
@@ -120,6 +121,7 @@ fbq('track', 'PageView');`}
         </header>
         {children}
         {/* R Travel assistant: fixed answers from the FAQ, no AI model, nothing typed is stored or sent */}
+        <Script id="r-assist-dest" strategy="afterInteractive">{`window.R_ASSIST_DEST=${JSON.stringify(DESTINATIONS.map((d) => d.slug))};`}</Script>
         <Script src="/r-assist.js" strategy="afterInteractive" />
         <footer className="wrap footer">
           <nav className="footer-links" aria-label="R Travel">

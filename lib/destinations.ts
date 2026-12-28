@@ -307,6 +307,7 @@ const VISA_US: Record<string, string> = {
   taipei: "No visa needed. Visa-free entry for up to 90 days.",
   kyoto: "No visa needed. Visa-free entry for up to 90 days.",
   "cape-town": "No visa needed for tourism. US passport holders can enter visa-free for up to 90 days. Your passport should be valid for at least 30 days beyond your stay, with at least two blank pages. A yellow fever certificate may be required if you arrive from or pass through a yellow fever risk country. Rules change, so verify with the embassy or airline before booking.",
+  sydney: "A visa is required before you travel. US passport holders can usually apply for an Electronic Travel Authority (ETA, subclass 601) in the official Australian ETA app; there is an AUD 20 service fee and the ETA allows stays of up to 3 months each time you enter. Do not book until it is approved. Rules change, so verify with the embassy or airline before booking.",
 };
 
 /** Short guides, upgraded to full guides where extra data exists, plus the new top-20 guides. */
